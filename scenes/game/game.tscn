@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dfhgcrne67qux"]
+
+[ext_resource type="Texture2D" uid="uid://gm3rkc230byr" path="res://assets/sprites/Bakground.png" id="1_sul5r"]
+
+[node name="Game" type="Node2D"]
+
+[node name="BG" type="Sprite2D" parent="."]
+texture = ExtResource("1_sul5r")
+centered = false
