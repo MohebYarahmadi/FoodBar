@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2hvss3uasfcn"]
+
+[ext_resource type="PackedScene" uid="uid://c47ummjlorlr7" path="res://scenes/cashier/cachier.tscn" id="1_lwpsb"]
+[ext_resource type="Script" uid="uid://df7mxtm0bbb2o" path="res://scenes/cashier/customer.gd" id="2_4p6vp"]
+[ext_resource type="Texture2D" uid="uid://5vll6yykqkoc" path="res://assets/sprites/UI/circle.png" id="3_8t0u8"]
+[ext_resource type="Texture2D" uid="uid://dqchoyoyat2um" path="res://assets/sprites/UI/Coffee.png" id="4_hn330"]
+[ext_resource type="FontFile" uid="uid://co2r63kuxim22" path="res://assets/fonts/font_score.ttf" id="5_v40un"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_u1721"]
+font = ExtResource("5_v40un")
+font_size = 32
+font_color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+
+[node name="Customer" instance=ExtResource("1_lwpsb")]
+script = ExtResource("2_4p6vp")
+
+[node name="ItemBox" type="Control" parent="." index="1"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_left = -145.0
+offset_top = -140.0
+offset_right = -45.0
+offset_bottom = -40.0
+
+[node name="TextureRect" type="TextureRect" parent="ItemBox" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_8t0u8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemImage" type="TextureRect" parent="ItemBox/TextureRect" index="0"]
+custom_minimum_size = Vector2(65, 65)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 17.0
+offset_right = 72.0
+offset_bottom = 82.0
+texture = ExtResource("4_hn330")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemLabel" type="Label" parent="ItemBox/TextureRect" index="1"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 37.0
+offset_right = 98.0
+offset_bottom = 76.0
+text = "0"
+label_settings = SubResource("LabelSettings_u1721")
+horizontal_alignment = 1
+vertical_alignment = 1

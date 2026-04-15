@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CustomerDataResource" load_steps=5 format=3 uid="uid://bs8kh53q5ixfo"]
+
+[ext_resource type="Script" uid="uid://dsnejak14epba" path="res://resources/customerDataResource.gd" id="1_24vcf"]
+[ext_resource type="Texture2D" uid="uid://bye8kvsu58tm4" path="res://assets/sprites/Characters/purple_body_circle.png" id="1_dj3ua"]
+[ext_resource type="Texture2D" uid="uid://dhglifuidth6v" path="res://assets/sprites/Characters/face_f.png" id="2_363ls"]
+[ext_resource type="Texture2D" uid="uid://b6jsg2a1uoshk" path="res://assets/sprites/Characters/purple_hand_point.png" id="3_nb7da"]
+
+[resource]
+script = ExtResource("1_24vcf")
+body = ExtResource("1_dj3ua")
+face = ExtResource("2_363ls")
+hand = ExtResource("3_nb7da")
+metadata/_custom_type_script = "uid://dsnejak14epba"
