@@ -1,0 +1,28 @@
+[gd_scene load_steps=9 format=3 uid="uid://cbwe26cnk5mqn"]
+
+[ext_resource type="Script" uid="uid://bhlpstgsnpkq4" path="res://scenes/customerSpawner/customerSpawner.gd" id="1_ykfoq"]
+[ext_resource type="Script" uid="uid://dsnejak14epba" path="res://resources/customerDataResource.gd" id="2_4udqc"]
+[ext_resource type="Resource" uid="uid://ux2sdseflp5f" path="res://resources/customerGreen.tres" id="3_mkae0"]
+[ext_resource type="Resource" uid="uid://dgblpfhf0svpy" path="res://resources/customerPink.tres" id="4_neia5"]
+[ext_resource type="Resource" uid="uid://bs8kh53q5ixfo" path="res://resources/customerPurple.tres" id="5_aumci"]
+[ext_resource type="Resource" uid="uid://ceqanekqdk3g1" path="res://resources/customerRed.tres" id="6_2of74"]
+[ext_resource type="Resource" uid="uid://dkd6lcpgn0ahw" path="res://resources/customerYellow.tres" id="7_12hgn"]
+[ext_resource type="PackedScene" uid="uid://bvmw3cudv5beu" path="res://scenes/customer/customer.tscn" id="8_578dj"]
+
+[node name="CustomerSpawner" type="Node" node_paths=PackedStringArray("_spawn_positions")]
+script = ExtResource("1_ykfoq")
+_spawn_positions = [NodePath("TopSpawnPos"), NodePath("ButtomSpawnPos")]
+_customer_sprites = Array[ExtResource("2_4udqc")]([ExtResource("3_mkae0"), ExtResource("4_neia5"), ExtResource("5_aumci"), ExtResource("6_2of74"), ExtResource("7_12hgn")])
+_customer_scene = ExtResource("8_578dj")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[node name="TopSpawnPos" type="Marker2D" parent="."]
+position = Vector2(-100, 178)
+
+[node name="ButtomSpawnPos" type="Marker2D" parent="."]
+position = Vector2(-100, 616)
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

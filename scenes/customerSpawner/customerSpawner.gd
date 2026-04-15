@@ -1,7 +1,7 @@
 extends Node
 
 
-class_name CustomerManager
+class_name CustomerSpawner
 
 
 @export var _spawn_positions: Array[Marker2D]	# Store Our Spawn Markers
