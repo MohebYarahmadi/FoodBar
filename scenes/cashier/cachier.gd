@@ -6,7 +6,7 @@ class_name Cashier
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-@export var move_speed: float = 50.0
+@export var _move_speed: float = 50.0
 
 
 func move_to_customer() -> void:

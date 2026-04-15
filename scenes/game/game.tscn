@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dfhgcrne67qux"]
+[gd_scene load_steps=15 format=3 uid="uid://dfhgcrne67qux"]
 
 [ext_resource type="Texture2D" uid="uid://gm3rkc230byr" path="res://assets/sprites/Bakground.png" id="1_sul5r"]
 [ext_resource type="Texture2D" uid="uid://dgo4l4d8lue1b" path="res://assets/sprites/Counter.png" id="2_0sr1o"]
@@ -6,6 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://dqchoyoyat2um" path="res://assets/sprites/UI/Coffee.png" id="4_lfrn8"]
 [ext_resource type="Texture2D" uid="uid://ce328do5dvtst" path="res://assets/sprites/UI/Burger.png" id="5_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://c47ummjlorlr7" path="res://scenes/cashier/cachier.tscn" id="6_5i0tg"]
+[ext_resource type="Script" uid="uid://bhlpstgsnpkq4" path="res://classes/customerManager.gd" id="7_bdhmt"]
+[ext_resource type="Script" uid="uid://dsnejak14epba" path="res://resources/customerDataResource.gd" id="8_vaxfo"]
+[ext_resource type="Resource" uid="uid://ux2sdseflp5f" path="res://resources/customerGreen.tres" id="9_ftsea"]
+[ext_resource type="Resource" uid="uid://dgblpfhf0svpy" path="res://resources/customerPink.tres" id="10_otnwt"]
+[ext_resource type="Resource" uid="uid://bs8kh53q5ixfo" path="res://resources/customerPurple.tres" id="11_3xj4h"]
+[ext_resource type="Resource" uid="uid://ceqanekqdk3g1" path="res://resources/customerRed.tres" id="12_5v6r0"]
+[ext_resource type="Resource" uid="uid://dkd6lcpgn0ahw" path="res://resources/customerYellow.tres" id="13_uyinl"]
+[ext_resource type="PackedScene" uid="uid://bvmw3cudv5beu" path="res://scenes/customer/customer.tscn" id="14_ftsea"]
 
 [node name="Game" type="Node2D"]
 
@@ -40,3 +48,21 @@ texture = ExtResource("5_5i0tg")
 
 [node name="Cachier" parent="." instance=ExtResource("6_5i0tg")]
 position = Vector2(559, 1134)
+
+[node name="CustomerManager" type="Node" parent="." node_paths=PackedStringArray("_spawn_positions")]
+script = ExtResource("7_bdhmt")
+_spawn_positions = [NodePath("TopSpawnPos"), NodePath("ButtomSpawnPos")]
+_customer_sprites = Array[ExtResource("8_vaxfo")]([ExtResource("9_ftsea"), ExtResource("10_otnwt"), ExtResource("11_3xj4h"), ExtResource("12_5v6r0"), ExtResource("13_uyinl")])
+_customer_scene = ExtResource("14_ftsea")
+
+[node name="SpawnTimer" type="Timer" parent="CustomerManager"]
+wait_time = 4.0
+autostart = true
+
+[node name="TopSpawnPos" type="Marker2D" parent="CustomerManager"]
+position = Vector2(-100, 178)
+
+[node name="ButtomSpawnPos" type="Marker2D" parent="CustomerManager"]
+position = Vector2(-100, 616)
+
+[connection signal="timeout" from="CustomerManager/SpawnTimer" to="CustomerManager" method="_on_spawn_timer_timeout"]
