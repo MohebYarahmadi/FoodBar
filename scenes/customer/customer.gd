@@ -8,6 +8,19 @@ class_name Customer
 @onready var _left_hand: Sprite2D = $Visuals/LeftHand
 @onready var _right_hand: Sprite2D = $Visuals/RightHand
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var item_box: Control = $ItemBox
+@onready var item_image: TextureRect = $ItemBox/TextureRect/ItemImage
+@onready var item_label: Label = $ItemBox/TextureRect/ItemLabel
+
+var _request_item: ItemDataResource
+var _request_quantity: int = randi_range(1, 3)
+var _current_order_status: int
+
+
+func _ready() -> void:
+	_request_item = GameManager.get_random_item()
+	_current_order_status = _request_quantity
+	show_order_ui()	# testing
 
 
 func set_sprites(data: CustomerDataResource) -> void:
@@ -16,10 +29,16 @@ func set_sprites(data: CustomerDataResource) -> void:
 	_left_hand.texture = data.hand
 	_right_hand.texture = data.hand
 
+# for test
+func show_order_ui() -> void:
+	item_box.show()
+	item_image.texture = _request_item.sprite
+	item_label.text = str(_request_quantity)
+
 
 func play_move_animation() -> void:
 	animation_player.play("move")
-	
+
 
 func destroy() -> void:
 	queue_free()

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c53yj2ujkjrlc"]
+
+[ext_resource type="Script" uid="uid://dumektnjxfxpe" path="res://classes/data/itemDataResource.gd" id="1_8skhb"]
+[ext_resource type="Texture2D" uid="uid://ce328do5dvtst" path="res://assets/sprites/UI/Burger.png" id="2_sjo7s"]
+
+[resource]
+script = ExtResource("1_8skhb")
+id = "Burger"
+type = 1
+sprite = ExtResource("2_sjo7s")
+reduce_percent = 0.8
+upgrade_cost = 4.0
+upgrade_multiplier = 1.4
+metadata/_custom_type_script = "uid://dumektnjxfxpe"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cq1ielvdlm0fv"]
+
+[ext_resource type="Script" uid="uid://dumektnjxfxpe" path="res://classes/data/itemDataResource.gd" id="1_obhhn"]
+[ext_resource type="Texture2D" uid="uid://dqchoyoyat2um" path="res://assets/sprites/UI/Coffee.png" id="2_45i07"]
+
+[resource]
+script = ExtResource("1_obhhn")
+id = "Coffee"
+sprite = ExtResource("2_45i07")
+cook_time = 8.0
+reduce_percent = 0.7
+metadata/_custom_type_script = "uid://dumektnjxfxpe"

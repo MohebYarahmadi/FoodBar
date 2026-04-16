@@ -15,6 +15,7 @@ func _ready() -> void:
 	spawn_customer()
 
 
+## Instantiate a new custom customer at spawn markers positions
 func spawn_customer() -> void:
 	var customer: Customer = _customer_scene.instantiate()
 	add_child(customer)
@@ -39,7 +40,6 @@ func spawn_customer() -> void:
 		5.0
 	)
 	tween.finished.connect(customer.destroy)
-	
 
 
 func _on_spawn_timer_timeout() -> void:

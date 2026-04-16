@@ -16,6 +16,10 @@ run/main_scene="uid://dfhgcrne67qux"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="uid://dfs7rx38edach"
 
+[autoload]
+
+GameManager="*res://globals/gameManager.gd"
+
 [display]
 
 window/size/viewport_width=1080
