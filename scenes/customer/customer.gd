@@ -16,6 +16,8 @@ var _request_item: ItemDataResource
 var _request_quantity: int = randi_range(1, 3)
 var _current_order_status: int
 
+var _counter_spot_pos: Vector2
+
 
 func _ready() -> void:
 	_request_item = GameManager.get_random_item()
@@ -29,16 +31,44 @@ func set_sprites(data: CustomerDataResource) -> void:
 	_left_hand.texture = data.hand
 	_right_hand.texture = data.hand
 
-# for test
-func show_order_ui() -> void:
-	item_box.show()
-	item_image.texture = _request_item.sprite
-	item_label.text = str(_request_quantity)
-
 
 func play_move_animation() -> void:
 	animation_player.play("move")
 
 
+func play_idle_animation() -> void:
+	animation_player.play("idle")
+
+
+func move_to_counter() -> void:
+	play_move_animation()
+	var tween: Tween = create_tween()
+	tween.tween_property(
+		self, "position",
+		Vector2(_counter_spot_pos.x, position.y),
+		1.0
+	)
+	tween.tween_interval(0.2)
+	tween.tween_property(
+		self, "position",
+		_counter_spot_pos, 1.0
+	)
+	tween.tween_interval(0.2)
+	tween.finished.connect(play_idle_animation)
+
+
+func set_spot_position(_position: Vector2) -> void:
+	_counter_spot_pos = _position
+
+
 func destroy() -> void:
 	queue_free()
+
+
+
+
+# for test
+func show_order_ui() -> void:
+	item_box.show()
+	item_image.texture = _request_item.sprite
+	item_label.text = str(_request_quantity)

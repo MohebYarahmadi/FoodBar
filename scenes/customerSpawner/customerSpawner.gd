@@ -9,6 +9,7 @@ class_name CustomerSpawner
 # To create a new instance of our customer, we need a ref of our customer scene
 @export var _customer_scene: PackedScene
 @onready var spawn_timer: Timer = $SpawnTimer
+@onready var client_spots: CounterClient = $"../ClientSpots"
 
 
 func _ready() -> void:
@@ -22,24 +23,26 @@ func spawn_customer() -> void:
 	
 	# Get random sprites
 	var sprite_data: CustomerDataResource = _customer_sprites.pick_random()
-	# Get random spawn pos
-	var random_start_pos: Marker2D = _spawn_positions.pick_random()
-	
-	# Pass to our new instance
 	customer.set_sprites(sprite_data)
-	# Spawn our new instance
-	customer.position = random_start_pos.position
-	# Play Move Animation
-	customer.play_move_animation()
 	
-	# Move Customer
-	var tween: Tween = create_tween()
-	tween.tween_property(
-		customer, "position",
-		customer.position + Vector2.RIGHT * 1350,
-		5.0
-	)
-	tween.finished.connect(customer.destroy)
+	var random_start_pos: Marker2D = _spawn_positions.pick_random()
+	customer.position = random_start_pos.position
+	
+	if not client_spots.find_free_spot() == -1:
+		client_spots.assign_customer(customer)
+		customer.move_to_counter()
+	else:
+		# Play Move Animation
+		customer.play_move_animation()
+		# Move Customer
+		var move_speed: float = randf_range(2.0, 5.0)
+		var tween: Tween = create_tween()
+		tween.tween_property(
+			customer, "position",	# object, property
+			customer.position + Vector2.RIGHT * 1350,	#Final_val
+			move_speed	# Duration
+		)
+		tween.finished.connect(customer.destroy)
 
 
 func _on_spawn_timer_timeout() -> void:

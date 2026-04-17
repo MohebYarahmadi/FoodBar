@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://beik76ccfxssk"]
+
+[ext_resource type="Script" uid="uid://btq3p81ek6c4i" path="res://scenes/counters/clientSpots.gd" id="1_xucg1"]
+
+[node name="ClientSpots" type="Node" node_paths=PackedStringArray("_client_spots")]
+script = ExtResource("1_xucg1")
+_client_spots = [NodePath("Spot_0"), NodePath("Spot_1"), NodePath("Spot_2"), NodePath("Spot_3")]
+
+[node name="Spot_0" type="Marker2D" parent="."]
+position = Vector2(357, 737)
+
+[node name="Spot_1" type="Marker2D" parent="."]
+position = Vector2(480, 737)
+
+[node name="Spot_2" type="Marker2D" parent="."]
+position = Vector2(601, 737)
+
+[node name="Spot_3" type="Marker2D" parent="."]
+position = Vector2(721, 737)
