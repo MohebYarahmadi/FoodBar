@@ -49,11 +49,12 @@ func move_to_counter() -> void:
 		1.0
 	)
 	tween.tween_interval(0.2)
+	tween.tween_property(self, "z_index", 1, 0.1)	# control layer order
 	tween.tween_property(
 		self, "position",
 		_counter_spot_pos, 1.0
 	)
-	tween.tween_interval(0.2)
+	tween.tween_interval(0.2)	# 
 	tween.finished.connect(play_idle_animation)
 
 
