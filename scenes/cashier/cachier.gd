@@ -16,7 +16,7 @@ func set_customer(customer: Customer) -> void:
 	if customer._waiting_order:
 		_current_customer = customer
 		customer.being_served = true
-		_counter_spot_pos = Vector2(customer.position.x, customer.position.y + 250)
+		_counter_spot_pos = Vector2(customer.position.x, customer.position.y + 200)
 	
 
 func move_to_customer() -> void:

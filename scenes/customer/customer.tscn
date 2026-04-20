@@ -12,10 +12,12 @@ font_size = 32
 font_color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
 
 [node name="Customer" instance=ExtResource("1_lwpsb")]
+z_index = 0
 script = ExtResource("2_k1bqq")
 
 [node name="ItemBox" type="Control" parent="." index="1"]
 visible = false
+z_index = 2
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 3
 anchors_preset = 0
