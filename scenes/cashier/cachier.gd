@@ -3,6 +3,7 @@ extends Node2D
 
 class_name Cashier
 
+const POSITION_MARKS = preload("uid://qaafa2p467me")
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -10,6 +11,8 @@ class_name Cashier
 
 var _counter_spot_pos: Vector2
 var _current_customer: Customer
+var _item_request: ItemDataResource
+var _item_counter_pos: Vector2
 
 
 func set_customer(customer: Customer) -> void:
@@ -17,6 +20,10 @@ func set_customer(customer: Customer) -> void:
 		_current_customer = customer
 		customer.being_served = true
 		_counter_spot_pos = Vector2(customer.position.x, customer.position.y + 200)
+		_item_request = customer._request_item
+		# TODO: Need to work on scene referece, this is cashier. make ref correct
+		_item_counter_pos = POSITION_MARKS.get_marker_position_by_type(_item_request.type)
+		print(_item_counter_pos)
 	
 
 func move_to_customer() -> void:

@@ -5,5 +5,6 @@ const ITEMS: Array[ItemDataResource] = [
 	preload("uid://cq1ielvdlm0fv")	# Item_coffee
 ]
 
+
 func get_random_item() -> ItemDataResource:
 	return ITEMS.pick_random()

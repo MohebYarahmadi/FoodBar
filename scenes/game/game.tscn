@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dfhgcrne67qux"]
+[gd_scene load_steps=11 format=3 uid="uid://dfhgcrne67qux"]
 
 [ext_resource type="Texture2D" uid="uid://gm3rkc230byr" path="res://assets/sprites/Bakground.png" id="1_sul5r"]
 [ext_resource type="Texture2D" uid="uid://dgo4l4d8lue1b" path="res://assets/sprites/Counter.png" id="2_0sr1o"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://cbwe26cnk5mqn" path="res://scenes/customerSpawner/customerSpawner.tscn" id="7_bdhmt"]
 [ext_resource type="PackedScene" uid="uid://bydfuiynbexl2" path="res://scenes/cashierSpawner/cashierSpawner.tscn" id="8_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://beik76ccfxssk" path="res://scenes/counters/clientSpots.tscn" id="8_87uf6"]
+[ext_resource type="PackedScene" uid="uid://qaafa2p467me" path="res://scenes/positionMarks/positionMarks.tscn" id="9_4j704"]
+[ext_resource type="Script" uid="uid://ker61jouhboc" path="res://scenes/positionMarks/positionMarks.gd" id="10_kp23o"]
 
 [node name="Game" type="Node2D"]
 
@@ -63,3 +65,21 @@ spawn_mark_pos = NodePath("SpawnSpot")
 
 [node name="SpawnSpot" type="Marker2D" parent="CashierSpawner"]
 position = Vector2(536, 1128)
+
+[node name="PositionMarks" parent="." node_paths=PackedStringArray("item_marks", "mark_points", "markers") instance=ExtResource("9_4j704")]
+script = ExtResource("10_kp23o")
+item_marks = [NodePath("CoffeeMark"), NodePath("BurgerMark")]
+mark_points = {
+"Burger": NodePath("BurgerMark"),
+"Coffee": NodePath("CoffeeMark")
+}
+markers = {
+0: NodePath("CoffeeMark"),
+1: NodePath("BurgerMark")
+}
+
+[node name="CoffeeMark" type="Marker2D" parent="PositionMarks"]
+position = Vector2(420, 1250)
+
+[node name="BurgerMark" type="Marker2D" parent="PositionMarks"]
+position = Vector2(660, 1250)
