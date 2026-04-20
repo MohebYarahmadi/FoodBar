@@ -1,5 +1,5 @@
 extends Node
-class_name CounterClient
+class_name ClientSpot
 
 @export var _client_spots: Array[Marker2D]
 

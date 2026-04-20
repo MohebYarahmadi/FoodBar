@@ -8,15 +8,34 @@ class_name Cashier
 
 @export var _move_speed: float = 50.0
 
+var _counter_spot_pos: Vector2
+var _current_customer: Customer
+
+
+func set_customer(customer: Customer) -> void:
+	if customer._waiting_order:
+		_current_customer = customer
+		customer.being_served = true
+		_counter_spot_pos = Vector2(customer.position.x, customer.position.y + 250)
+	
 
 func move_to_customer() -> void:
-	# create a tween
-	# move
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "position", _counter_spot_pos, 1.0)
 	animation_player.play("move")
 
 
 func move_to_item_position() -> void:
-	# create tween
+	#var tween: Tween = create_tween()
 	# move to item counter pos
 	# start cook time
 	animation_player.play("idle")
+
+
+func take_order() -> void:
+	move_to_customer()
+	await get_tree().create_timer(1.1).timeout
+	_current_customer.show_order_ui()
+	move_to_item_position()
+	
+	

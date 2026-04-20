@@ -17,12 +17,13 @@ var _request_quantity: int = randi_range(1, 3)
 var _current_order_status: int
 
 var _counter_spot_pos: Vector2
+var _waiting_order: bool = false
+var being_served: bool = false
 
 
 func _ready() -> void:
 	_request_item = GameManager.get_random_item()
 	_current_order_status = _request_quantity
-	show_order_ui()	# testing
 
 
 func set_sprites(data: CustomerDataResource) -> void:
@@ -55,21 +56,24 @@ func move_to_counter() -> void:
 		_counter_spot_pos, 1.0
 	)
 	tween.tween_interval(0.2)	# 
-	tween.finished.connect(play_idle_animation)
+	tween.finished.connect(waiting)
+	
+
+func waiting() -> void:
+	play_idle_animation()
+	_waiting_order = true
+	SignalHub.emit_on_customer_request(self)	# Signal: I want to be serve!
 
 
 func set_spot_position(_position: Vector2) -> void:
 	_counter_spot_pos = _position
 
 
-func destroy() -> void:
-	queue_free()
-
-
-
-
-# for test
 func show_order_ui() -> void:
 	item_box.show()
 	item_image.texture = _request_item.sprite
 	item_label.text = str(_request_quantity)
+
+
+func destroy() -> void:
+	queue_free()

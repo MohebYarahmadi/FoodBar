@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bydfuiynbexl2"]
+
+[ext_resource type="Script" uid="uid://dcb88ipr88d4a" path="res://scenes/cashierSpawner/cashierSpawner.gd" id="1_i8cbg"]
+[ext_resource type="PackedScene" uid="uid://c47ummjlorlr7" path="res://scenes/cashier/cachier.tscn" id="2_th0nv"]
+
+[node name="CashierSpawner" type="Node" node_paths=PackedStringArray("spawn_mark_pos")]
+script = ExtResource("1_i8cbg")
+cashier = ExtResource("2_th0nv")
+spawn_mark_pos = NodePath("")

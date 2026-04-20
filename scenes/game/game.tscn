@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://23jk65h5nuyg" path="res://assets/sprites/Counter_half.png" id="3_kelw5"]
 [ext_resource type="Texture2D" uid="uid://dqchoyoyat2um" path="res://assets/sprites/UI/Coffee.png" id="4_lfrn8"]
 [ext_resource type="Texture2D" uid="uid://ce328do5dvtst" path="res://assets/sprites/UI/Burger.png" id="5_5i0tg"]
-[ext_resource type="PackedScene" uid="uid://c47ummjlorlr7" path="res://scenes/cashier/cachier.tscn" id="6_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://cbwe26cnk5mqn" path="res://scenes/customerSpawner/customerSpawner.tscn" id="7_bdhmt"]
+[ext_resource type="PackedScene" uid="uid://bydfuiynbexl2" path="res://scenes/cashierSpawner/cashierSpawner.tscn" id="8_2a8rs"]
 [ext_resource type="PackedScene" uid="uid://beik76ccfxssk" path="res://scenes/counters/clientSpots.tscn" id="8_87uf6"]
 
 [node name="Game" type="Node2D"]
@@ -41,9 +41,25 @@ position = Vector2(74.999985, -60)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("5_5i0tg")
 
-[node name="Cachier" parent="." instance=ExtResource("6_5i0tg")]
-position = Vector2(533, 1094)
-
 [node name="CustomerSpawner" parent="." instance=ExtResource("7_bdhmt")]
 
-[node name="ClientSpots" parent="." instance=ExtResource("8_87uf6")]
+[node name="ClientSpots" parent="." node_paths=PackedStringArray("_client_spots") instance=ExtResource("8_87uf6")]
+_client_spots = [NodePath("Spot_0"), NodePath("Spot_1"), NodePath("Spot_2"), NodePath("Spot_3")]
+
+[node name="Spot_0" type="Marker2D" parent="ClientSpots"]
+position = Vector2(357, 737)
+
+[node name="Spot_1" type="Marker2D" parent="ClientSpots"]
+position = Vector2(480, 737)
+
+[node name="Spot_2" type="Marker2D" parent="ClientSpots"]
+position = Vector2(601, 737)
+
+[node name="Spot_3" type="Marker2D" parent="ClientSpots"]
+position = Vector2(721, 737)
+
+[node name="CashierSpawner" parent="." node_paths=PackedStringArray("spawn_mark_pos") instance=ExtResource("8_2a8rs")]
+spawn_mark_pos = NodePath("SpawnSpot")
+
+[node name="SpawnSpot" type="Marker2D" parent="CashierSpawner"]
+position = Vector2(536, 1128)

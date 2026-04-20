@@ -19,6 +19,7 @@ config/icon="uid://dfs7rx38edach"
 [autoload]
 
 GameManager="*res://globals/gameManager.gd"
+SignalHub="*res://globals/signalHub.gd"
 
 [display]
 

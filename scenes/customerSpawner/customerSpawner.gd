@@ -9,7 +9,7 @@ class_name CustomerSpawner
 # To create a new instance of our customer, we need a ref of our customer scene
 @export var _customer_scene: PackedScene
 @onready var spawn_timer: Timer = $SpawnTimer
-@onready var client_spots: CounterClient = $"../ClientSpots"
+@onready var client_spots: ClientSpot = $"../ClientSpots"
 
 
 func _ready() -> void:
