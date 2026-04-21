@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccaeu5hl31kf0"]
+
+[ext_resource type="Script" uid="uid://bfo7f3ilhjyxy" path="res://scenes/UI/coockBar.gd" id="1_0a3tv"]
+[ext_resource type="Texture2D" uid="uid://3p3bvd25v78b" path="res://assets/sprites/UI/pb_circle.png" id="1_012x8"]
+[ext_resource type="Texture2D" uid="uid://dlr1qsppjak5u" path="res://assets/sprites/UI/pg_outline.png" id="2_0a3tv"]
+
+[node name="CoockBar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0a3tv")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 1.0
+step = 0.01
+fill_mode = 4
+texture_under = ExtResource("1_012x8")
+texture_over = ExtResource("2_0a3tv")
+texture_progress = ExtResource("1_012x8")
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(1.92523e-07, 0.7064001, 0.7064003, 1)

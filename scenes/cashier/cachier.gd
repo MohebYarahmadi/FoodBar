@@ -4,12 +4,13 @@ extends Node2D
 class_name Cashier
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var coock_bar: CookBar = $CoockBar
 
 @export var _move_speed: float = 50.0
 
 var _counter_spot_pos: Vector2
 var _current_customer: Customer
-var _item_request: String
+var _item_request: ItemDataResource
 var _item_counter_pos: Vector2
 
 
@@ -18,8 +19,8 @@ func set_customer(customer: Customer) -> void:
 		_current_customer = customer
 		customer.being_served = true
 		_counter_spot_pos = Vector2(customer.position.x, customer.position.y + 200)
-		_item_request = customer._request_item.id	# Get the name of item
-		_item_counter_pos = GameManager.get_counter_pos(_item_request)
+		_item_request = customer._request_item	# Get the name of item
+		_item_counter_pos = GameManager.get_counter_pos(_item_request.id)
 		print(_item_counter_pos)
 	
 
@@ -45,4 +46,16 @@ func take_order() -> void:
 	
 	
 func start_cook_time() -> void:
-	print("Cook")
+	coock_bar.show()
+	coock_bar.cook_item(_item_request.cook_time)
+	SignalHub.on_coock_completed.connect(cook_completed)
+
+
+func cook_completed() -> void:
+	coock_bar.hide()
+	coock_bar.reset_bar()
+	deliver_order()
+
+
+func deliver_order() -> void:
+	print("deliverd")

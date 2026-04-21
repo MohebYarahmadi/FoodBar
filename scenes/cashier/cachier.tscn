@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://c47ummjlorlr7"]
+[gd_scene load_steps=11 format=3 uid="uid://c47ummjlorlr7"]
 
 [ext_resource type="Script" uid="uid://degrynbyxf561" path="res://scenes/cashier/cachier.gd" id="1_8g1mu"]
 [ext_resource type="Texture2D" uid="uid://ddy7srfuevl2g" path="res://assets/sprites/shadow.png" id="1_cpkoq"]
 [ext_resource type="Texture2D" uid="uid://kbmmmub7rutk" path="res://assets/sprites/Characters/blue_body_square.png" id="2_8g1mu"]
 [ext_resource type="Texture2D" uid="uid://cxtgw0abimqbg" path="res://assets/sprites/Characters/face_a.png" id="3_olubp"]
 [ext_resource type="Texture2D" uid="uid://bav6ulrcunmx2" path="res://assets/sprites/Characters/blue_hand_closed.png" id="4_wd1ja"]
+[ext_resource type="PackedScene" uid="uid://ccaeu5hl31kf0" path="res://scenes/UI/coockBar.tscn" id="6_olubp"]
 
 [sub_resource type="Animation" id="Animation_8g1mu"]
 length = 0.001
@@ -169,3 +170,11 @@ libraries = {
 &"": SubResource("AnimationLibrary_wd1ja")
 }
 autoplay = "idle"
+
+[node name="CoockBar" parent="." instance=ExtResource("6_olubp")]
+visible = false
+offset_left = -32.0
+offset_top = -121.0
+offset_right = -32.0
+offset_bottom = -121.0
+scale = Vector2(0.5, 0.5)
