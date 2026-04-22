@@ -21,6 +21,10 @@ var _waiting_order: bool = false
 var being_served: bool = false
 
 
+func _process(delta: float) -> void:
+	item_label.text = str(_current_order_status)
+
+
 func _ready() -> void:
 	_request_item = GameManager.get_random_item()
 	_current_order_status = _request_quantity
@@ -72,6 +76,26 @@ func show_order_ui() -> void:
 	item_box.show()
 	item_image.texture = _request_item.sprite
 	item_label.text = str(_request_quantity)
+	
+
+func recieve_order() -> void:
+	_current_order_status -= 1
+	if _current_order_status <= 0:
+		order_completed()
+
+
+func order_completed() -> void:
+	item_box.hide()
+	_waiting_order = false
+	var counter_leave_pos: float = _counter_spot_pos.y - 200
+	var final_pos := Vector2(_counter_spot_pos.x, counter_leave_pos)
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "position", final_pos, 1.0)
+	tween.tween_interval(0.2)
+	var end_pos := Vector2(_counter_spot_pos.x + 800, counter_leave_pos)
+	tween.tween_property(self, "position", end_pos, 3.0)
+	tween.tween_interval(0.2)
+	tween.finished.connect(destroy)
 
 
 func destroy() -> void:

@@ -31,8 +31,8 @@ func move_to_customer() -> void:
 
 
 func move_to_item_position() -> void:
-	animation_player.play("idle")
 	var tween: Tween = create_tween()
+	animation_player.play("move")
 	tween.tween_property(self, "position", _item_counter_pos, 1.0)
 	tween.tween_interval(0.5)
 	tween.finished.connect(func(): start_cook_time())
@@ -46,6 +46,7 @@ func take_order() -> void:
 	
 	
 func start_cook_time() -> void:
+	animation_player.play("idle")
 	coock_bar.show()
 	coock_bar.cook_item(_item_request.cook_time)
 	SignalHub.on_coock_completed.connect(cook_completed)
